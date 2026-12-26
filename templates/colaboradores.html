@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Colaboradores{% endblock %}
+{% block content %}
+{% include "_admin_nav.html" %}
+<h1>Colaboradores</h1>
+<p><a class="btn" href="{{ url_for('colaborador_form') }}">+ Novo colaborador</a></p>
+<div class="scroll"><table><thead><tr><th>Nome</th><th>Usuário</th><th>Perfil</th><th>Situação</th><th></th></tr></thead><tbody>
+{% for c in lista %}<tr><td>{{ c.nome }}</td><td>{{ c.usuario }}</td><td>{{ 'Administrador' if c.perfil=='admin' else 'Vendedor' }}</td>
+<td><span class="tag {{ 'ok' if c.ativo else 'err' }}">{{ 'Ativo' if c.ativo else 'Inativo' }}</span></td>
+<td><a class="btn sec sm" href="{{ url_for('colaborador_form', cid=c.id) }}">Editar</a></td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

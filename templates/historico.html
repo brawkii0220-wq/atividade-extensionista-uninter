@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Histórico{% endblock %}
+{% block content %}
+{% include "_admin_nav.html" %}
+<h1>Histórico de operações</h1>
+<div class="scroll"><table><thead><tr><th>Data/hora</th><th>Responsável</th><th>Ação</th><th>Detalhe</th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.data|dt }}</td><td>{{ r.colaborador }}</td><td>{{ r.acao }}</td><td>{{ r.detalhe }}</td></tr>{% else %}<tr><td colspan="4">Sem registros.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

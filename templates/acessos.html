@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Acessos e feedbacks{% endblock %}
+{% block content %}
+{% include "_admin_nav.html" %}
+<h1>Registro de acessos</h1>
+<p class="muted">Usuários que acessaram o sistema, com data e horário.</p>
+<div class="scroll"><table><thead><tr><th>Data/hora</th><th>Usuário</th><th>Evento</th><th>IP</th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.data|dt }}</td><td>{{ r.usuario }}</td>
+<td>{{ {'login':'Entrou','logout':'Saiu','login_falhou':'Tentativa de login recusada'}.get(r.evento, r.evento) }}</td><td>{{ r.ip }}</td></tr>
+{% else %}<tr><td colspan="4">Sem registros.</td></tr>{% endfor %}
+</tbody></table></div>
+<h2>Feedbacks recebidos {% if media %}<span class="tag ok">média {{ '%.1f'|format(media) }} / 5</span>{% endif %}</h2>
+<div class="scroll"><table><thead><tr><th>Data/hora</th><th>Nome</th><th>Perfil</th><th class="num">Nota</th><th>Comentário</th></tr></thead><tbody>
+{% for f in fb %}<tr><td>{{ f.data|dt }}</td><td>{{ f.nome }}</td><td>{{ f.perfil }}</td><td class="num">{{ f.nota }}</td><td>{{ f.comentario }}</td></tr>
+{% else %}<tr><td colspan="5">Nenhum feedback ainda.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Entregas{% endblock %}
+{% block content %}
+{% include "_admin_nav.html" %}
+<h1>Entregas a domicílio</h1>
+<div class="scroll"><table><thead><tr><th>Pedido</th><th>Data</th><th>Cliente</th><th>Endereço</th><th>Situação</th><th class="num">Total</th><th></th></tr></thead><tbody>
+{% for v in entregas %}<tr><td>#{{ v.id }}</td><td>{{ v.data|dt }}</td><td>{{ v.cliente_nome }}<br><span class="muted">{{ v.cliente_tel }}</span></td><td>{{ v.endereco }}</td>
+<td><span class="tag warn">{{ STATUS[v.status] }}</span></td><td class="num">{{ v.total|brl }}</td><td><a href="{{ url_for('venda_detalhe', vid=v.id) }}">Gerenciar</a></td></tr>
+{% else %}<tr><td colspan="7">Nenhuma entrega pendente.</td></tr>{% endfor %}
+</tbody></table></div>
+<h2>Retiradas na loja aguardando</h2>
+<div class="scroll"><table><thead><tr><th>Pedido</th><th>Data</th><th>Cliente</th><th>Situação</th><th class="num">Total</th><th></th></tr></thead><tbody>
+{% for v in retiradas %}<tr><td>#{{ v.id }}</td><td>{{ v.data|dt }}</td><td>{{ v.cliente_nome }}<br><span class="muted">{{ v.cliente_tel }}</span></td>
+<td><span class="tag warn">{{ STATUS[v.status] }}</span></td><td class="num">{{ v.total|brl }}</td><td><a href="{{ url_for('venda_detalhe', vid=v.id) }}">Gerenciar</a></td></tr>
+{% else %}<tr><td colspan="6">Nenhuma retirada pendente.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

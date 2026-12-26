@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Peça{% endblock %}
+{% block content %}
+{% include "_admin_nav.html" %}
+{% set p = peca or {} %}
+<h1>{{ 'Editar peça' if p.id else 'Nova peça' }}</h1>
+<form method="post" class="card" style="max-width:640px">
+ <label for="codigo">Código *</label><input id="codigo" name="codigo" required value="{{ p.codigo or '' }}">
+ <label for="nome">Nome *</label><input id="nome" name="nome" required value="{{ p.nome or '' }}">
+ <label for="categoria">Categoria</label><input id="categoria" name="categoria" value="{{ p.categoria or '' }}">
+ <label for="descricao">Descrição</label><textarea id="descricao" name="descricao" rows="3">{{ p.descricao or '' }}</textarea>
+ <label for="preco">Preço (R$) *</label><input id="preco" name="preco" inputmode="decimal" required value="{{ p.preco if p.preco is not none else '' }}">
+ {% if not p.id %}<label for="estoque">Estoque inicial</label><input id="estoque" name="estoque" type="number" min="0" value="{{ p.estoque or 0 }}">{% endif %}
+ <label for="estoque_min">Estoque mínimo (alerta)</label><input id="estoque_min" name="estoque_min" type="number" min="0" value="{{ p.estoque_min or 0 }}">
+ <label class="check"><input type="checkbox" name="publicado" {{ 'checked' if (not p.id and not peca) or p.publicado }}> Exibir na vitrine virtual</label>
+ <p><button class="btn" type="submit">Salvar</button> <a class="btn sec" href="{{ url_for('pecas') }}">Cancelar</a></p>
+</form>
+{% endblock %}

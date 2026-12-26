@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Feedback{% endblock %}
+{% block content %}
+<h1>Sua opinião sobre o sistema</h1>
+<p class="muted">Ajude a melhorar: conte como foi usar o sistema.</p>
+<form method="post" class="card">
+ <label for="nome">Seu nome *</label><input id="nome" name="nome" required>
+ <label for="perfil">Você é…</label>
+ <select id="perfil" name="perfil"><option>Comerciante / lojista</option><option>Funcionário da loja</option><option>Cliente</option></select>
+ <label for="nota">Nota geral *</label>
+ <select id="nota" name="nota" required>
+  <option value="">Selecione</option><option value="5">5 – Excelente</option><option value="4">4 – Bom</option>
+  <option value="3">3 – Regular</option><option value="2">2 – Ruim</option><option value="1">1 – Muito ruim</option>
+ </select>
+ <label for="comentario">Comentário (o que foi fácil, o que foi difícil, o que falta)</label>
+ <textarea id="comentario" name="comentario" rows="4"></textarea>
+ <p><button class="btn" type="submit">Enviar feedback</button></p>
+</form>
+{% endblock %}

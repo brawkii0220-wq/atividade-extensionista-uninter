@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Vendas{% endblock %}
+{% block content %}
+{% include "_admin_nav.html" %}
+<h1>Vendas</h1>
+<p><a class="btn" href="{{ url_for('venda_nova') }}">+ Nova venda</a></p>
+<div class="scroll"><table><thead><tr><th>Nº</th><th>Data</th><th>Canal</th><th>Cliente</th><th>Vendedor</th><th>Recebimento</th><th>Situação</th><th class="num">Total</th><th></th></tr></thead><tbody>
+{% for v in vendas %}<tr><td>#{{ v.id }}</td><td>{{ v.data|dt }}</td><td>{{ 'Loja' if v.canal=='loja' else 'Virtual' }}</td><td>{{ v.cliente_nome or '—' }}</td><td>{{ v.vendedor or '—' }}</td>
+<td>{{ 'Entrega' if v.entrega else 'Balcão/retirada' }}</td>
+<td><span class="tag {{ 'err' if v.status=='cancelado' else ('ok' if v.status=='entregue' else 'warn') }}">{{ STATUS[v.status] }}</span></td>
+<td class="num">{{ v.total|brl }}</td><td><a href="{{ url_for('venda_detalhe', vid=v.id) }}">Abrir</a></td></tr>
+{% else %}<tr><td colspan="9">Nenhuma venda registrada.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

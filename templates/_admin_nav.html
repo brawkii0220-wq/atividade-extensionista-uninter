@@ -1,0 +1,16 @@
+<nav aria-label="Área da loja" class="card noprint" style="margin-bottom:16px">
+ <ul style="display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;margin:0;padding:0">
+  <li><a href="{{ url_for('painel') }}">Resumo</a></li>
+  <li><a href="{{ url_for('venda_nova') }}">Nova venda</a></li>
+  <li><a href="{{ url_for('vendas') }}">Vendas</a></li>
+  <li><a href="{{ url_for('entregas') }}">Entregas</a></li>
+  <li><a href="{{ url_for('pecas') }}">Peças</a></li>
+  <li><a href="{{ url_for('estoque') }}">Estoque</a></li>
+  <li><a href="{{ url_for('relatorios') }}">Relatórios</a></li>
+  <li><a href="{{ url_for('historico') }}">Histórico</a></li>
+  {% if session.perfil == 'admin' %}
+  <li><a href="{{ url_for('colaboradores') }}">Colaboradores</a></li>
+  <li><a href="{{ url_for('acessos') }}">Acessos e feedbacks</a></li>
+  {% endif %}
+ </ul>
+</nav>

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Carrinho{% endblock %}
+{% block content %}
+<h1>Seu carrinho</h1>
+{% if not linhas %}
+<p>Seu carrinho está vazio. <a href="{{ url_for('vitrine') }}">Ver a vitrine</a>.</p>
+{% else %}
+<div class="scroll"><table>
+ <thead><tr><th>Produto</th><th class="num">Qtd</th><th class="num">Subtotal</th><th><span class="sr">Ação</span></th></tr></thead>
+ <tbody>
+ {% for p, qtd, sub in linhas %}
+ <tr><td>{{ p.nome }}</td><td class="num">{{ qtd }}</td><td class="num">{{ sub|brl }}</td>
+  <td><form method="post" class="inline"><input type="hidden" name="acao" value="remover"><input type="hidden" name="pid" value="{{ p.id }}">
+   <button class="btn danger sm" type="submit" aria-label="Remover {{ p.nome }}">Remover</button></form></td></tr>
+ {% endfor %}
+ </tbody>
+ <tfoot><tr><th colspan="2">Produtos</th><th class="num">{{ total|brl }}</th><th></th></tr></tfoot>
+</table></div>
+
+<h2>Finalizar pedido</h2>
+<form method="post" class="card" id="fin">
+ <input type="hidden" name="acao" value="finalizar">
+ <label for="nome">Seu nome *</label><input id="nome" name="nome" required autocomplete="name">
+ <label for="tel">Telefone (WhatsApp)</label><input id="tel" name="tel" inputmode="tel" autocomplete="tel">
+ <fieldset style="border:0;padding:0;margin:12px 0 0">
+  <legend style="font-weight:600">Como deseja receber?</legend>
+  <label class="check"><input type="radio" name="entrega" value="0" checked> Retirar na loja (sem custo)</label>
+  <label class="check"><input type="radio" name="entrega" value="1"> Entrega em casa (taxa de {{ taxa|brl }})</label>
+ </fieldset>
+ <div id="end" hidden><label for="endereco">Endereço de entrega *</label>
+  <textarea id="endereco" name="endereco" rows="2" placeholder="Rua, número, bairro, referência"></textarea></div>
+ <label for="pgto">Forma de pagamento</label>
+ <select id="pgto" name="pgto"><option>Pagar na entrega/retirada – dinheiro</option><option>Pagar na entrega/retirada – cartão</option><option>Pagar na entrega/retirada – Pix</option></select>
+ <p class="muted">Total: <strong id="tot">{{ total|brl }}</strong> <span id="obs"></span></p>
+ <button class="btn" type="submit">Confirmar pedido</button>
+</form>
+<script>
+(function(){
+ var taxa={{ taxa }}, base={{ total }}, e=document.getElementById('end'),
+     t=document.getElementById('tot'), o=document.getElementById('obs');
+ function fmt(v){return 'R$ '+v.toFixed(2).replace('.',',')}
+ function upd(){var ent=document.querySelector('input[name=entrega]:checked').value==='1';
+  e.hidden=!ent; document.getElementById('endereco').required=ent;
+  t.textContent=fmt(base+(ent?taxa:0)); o.textContent=ent?'(inclui taxa de entrega)':'';}
+ document.querySelectorAll('input[name=entrega]').forEach(function(r){r.addEventListener('change',upd)}); upd();
+})();
+</script>
+{% endif %}
+{% endblock %}

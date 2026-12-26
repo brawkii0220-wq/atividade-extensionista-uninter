@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Painel{% endblock %}
+{% block content %}
+{% include "_admin_nav.html" %}
+<h1>Olá, {{ session.nome }}</h1>
+<div class="grid">
+ <div class="card"><div class="muted">Vendas hoje</div><div class="stat">{{ resumo.n }}</div></div>
+ <div class="card"><div class="muted">Faturamento hoje</div><div class="stat">{{ resumo.t|brl }}</div></div>
+ <div class="card"><div class="muted">Pedidos em andamento</div><div class="stat">{{ pendentes }}</div><a href="{{ url_for('entregas') }}">Ver entregas</a></div>
+</div>
+<h2>Estoque baixo</h2>
+{% if baixo %}
+<div class="scroll"><table><thead><tr><th>Código</th><th>Peça</th><th class="num">Estoque</th><th class="num">Mínimo</th></tr></thead><tbody>
+{% for p in baixo %}<tr><td>{{ p.codigo }}</td><td>{{ p.nome }}</td><td class="num"><span class="tag {{ 'err' if p.estoque==0 else 'warn' }}">{{ p.estoque }}</span></td><td class="num">{{ p.estoque_min }}</td></tr>{% endfor %}
+</tbody></table></div>
+{% else %}<p>Nenhuma peça abaixo do estoque mínimo.</p>{% endif %}
+{% endblock %}

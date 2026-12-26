@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Venda #{{ v.id }}{% endblock %}
+{% block content %}
+{% include "_admin_nav.html" %}
+<h1>Venda #{{ v.id }}</h1>
+<div class="card">
+ <p><strong>Data:</strong> {{ v.data|dt }} · <strong>Canal:</strong> {{ 'Loja' if v.canal=='loja' else 'Vitrine virtual' }} · <strong>Vendedor:</strong> {{ v.vendedor or '—' }}</p>
+ <p><strong>Cliente:</strong> {{ v.cliente_nome or '—' }} {{ v.cliente_tel }}</p>
+ <p><strong>Pagamento:</strong> {{ v.forma_pgto or '—' }}</p>
+ <p><strong>Recebimento:</strong> {{ 'Entrega: ' ~ v.endereco if v.entrega else 'Balcão / retirada' }}</p>
+ <p><strong>Código de acompanhamento:</strong> {{ v.codigo_acompanhamento }}</p>
+ <div class="scroll"><table><thead><tr><th>Peça</th><th class="num">Qtd</th><th class="num">Unitário</th><th class="num">Subtotal</th></tr></thead><tbody>
+ {% for i in itens %}<tr><td>{{ i.codigo }} – {{ i.nome }}</td><td class="num">{{ i.quantidade }}</td><td class="num">{{ i.preco_unit|brl }}</td><td class="num">{{ (i.preco_unit*i.quantidade)|brl }}</td></tr>{% endfor %}
+ {% if v.entrega %}<tr><td colspan="3">Taxa de entrega</td><td class="num">{{ v.taxa_entrega|brl }}</td></tr>{% endif %}
+ </tbody><tfoot><tr><th colspan="3">Total</th><th class="num">{{ v.total|brl }}</th></tr></tfoot></table></div>
+ <p><strong>Situação:</strong> <span class="tag">{{ STATUS[v.status] }}</span></p>
+ {% if v.status != 'cancelado' %}
+ <form method="post" action="{{ url_for('venda_status', vid=v.id) }}" class="row noprint">
+  <div><label for="status">Alterar situação</label>
+   <select id="status" name="status">{% for k, n in STATUS.items() %}<option value="{{ k }}" {{ 'selected' if k==v.status }}>{{ n }}</option>{% endfor %}</select></div>
+  <div><button class="btn" type="submit">Atualizar</button></div>
+ </form>
+ <p class="muted">Ao escolher “Cancelado”, as peças voltam ao estoque.</p>
+ {% endif %}
+ <p class="noprint"><button class="btn sec sm" onclick="window.print()">Imprimir comprovante</button></p>
+</div>
+{% endblock %}

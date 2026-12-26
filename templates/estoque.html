@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Estoque{% endblock %}
+{% block content %}
+{% include "_admin_nav.html" %}
+<h1>Controle de estoque</h1>
+<form method="post" class="card row">
+ <div><label for="peca_id">Peça</label>
+  <select id="peca_id" name="peca_id" required><option value="">Selecione</option>
+  {% for p in pecas %}<option value="{{ p.id }}">{{ p.codigo }} – {{ p.nome }} (saldo {{ p.estoque }})</option>{% endfor %}</select></div>
+ <div><label for="tipo">Tipo</label>
+  <select id="tipo" name="tipo"><option value="entrada">Entrada (compra/reposição)</option><option value="saida">Saída (perda/uso interno)</option><option value="ajuste">Ajuste de inventário (define o saldo)</option></select></div>
+ <div><label for="quantidade">Quantidade</label><input id="quantidade" name="quantidade" type="number" min="1" required></div>
+ <div><label for="motivo">Motivo</label><input id="motivo" name="motivo"></div>
+ <div><button class="btn" type="submit">Registrar</button></div>
+</form>
+<h2>Últimos movimentos</h2>
+<div class="scroll"><table><thead><tr><th>Data</th><th>Peça</th><th>Tipo</th><th class="num">Qtd</th><th>Motivo</th><th>Responsável</th></tr></thead><tbody>
+{% for m in movs %}<tr><td>{{ m.data|dt }}</td><td>{{ m.codigo }} – {{ m.nome }}</td><td>{{ m.tipo|capitalize }}</td><td class="num">{{ m.quantidade }}</td><td>{{ m.motivo }}</td><td>{{ m.colaborador }}</td></tr>
+{% else %}<tr><td colspan="6">Sem movimentos.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

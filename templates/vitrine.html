@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Vitrine{% endblock %}
+{% block content %}
+<h1>Vitrine virtual</h1>
+<p class="muted">Compre das lojas de Mariana – MG direto aqui, sem depender de redes sociais. Retire na loja ou receba em casa.</p>
+<form method="get" class="card row" role="search">
+ <div><label for="q">Buscar peça</label><input id="q" name="q" value="{{ q }}" placeholder="Ex.: pastilha de freio"></div>
+ <div><label for="cat">Categoria</label>
+  <select id="cat" name="cat"><option value="">Todas</option>
+   {% for c in cats %}<option {{ 'selected' if c==cat }}>{{ c }}</option>{% endfor %}
+  </select></div>
+ <div><button class="btn" type="submit">Buscar</button></div>
+</form>
+<h2>{{ pecas|length }} produto(s)</h2>
+<div class="grid">
+ {% for p in pecas %}
+ <article class="card">
+  <h3 style="margin:.1em 0">{{ p.nome }}</h3>
+  <p class="muted" style="margin:0">{{ p.categoria }} · cód. {{ p.codigo }}</p>
+  <p>{{ p.descricao }}</p>
+  <p class="price">{{ p.preco|brl }}</p>
+  {% if p.estoque > 0 %}
+  <form method="post" action="{{ url_for('carrinho_add', pid=p.id) }}" class="row">
+   <div><label for="q{{ p.id }}">Quantidade</label>
+    <input id="q{{ p.id }}" type="number" name="qtd" min="1" max="{{ p.estoque }}" value="1"></div>
+   <div><button class="btn" type="submit">Adicionar ao carrinho</button></div>
+  </form>
+  <p class="muted" style="margin:.4em 0 0">{{ p.estoque }} em estoque</p>
+  {% else %}<p><span class="tag err">Indisponível no momento</span></p>{% endif %}
+ </article>
+ {% else %}<p>Nenhum produto encontrado.</p>{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Peças{% endblock %}
+{% block content %}
+{% include "_admin_nav.html" %}
+<h1>Cadastro de peças</h1>
+<form method="get" class="row" role="search">
+ <div><label for="q">Buscar por nome ou código</label><input id="q" name="q" value="{{ q }}"></div>
+ <div><button class="btn sec" type="submit">Buscar</button>
+ {% if session.perfil=='admin' %} <a class="btn" href="{{ url_for('peca_form') }}">+ Nova peça</a>{% endif %}</div>
+</form>
+<div class="scroll" style="margin-top:16px"><table>
+<thead><tr><th>Código</th><th>Peça</th><th>Categoria</th><th class="num">Preço</th><th class="num">Estoque</th><th>Vitrine</th><th></th></tr></thead>
+<tbody>
+{% for p in pecas %}
+<tr><td>{{ p.codigo }}</td><td>{{ p.nome }}</td><td>{{ p.categoria }}</td><td class="num">{{ p.preco|brl }}</td>
+ <td class="num"><span class="tag {{ 'err' if p.estoque==0 else ('warn' if p.estoque<=p.estoque_min else '') }}">{{ p.estoque }}</span></td>
+ <td>{{ 'Publicada' if p.publicado else 'Oculta' }}</td>
+ <td>{% if session.perfil=='admin' %}
+  <a class="btn sec sm" href="{{ url_for('peca_form', pid=p.id) }}">Editar</a>
+  <form class="inline" method="post" action="{{ url_for('peca_excluir', pid=p.id) }}" onsubmit="return confirm('Remover esta peça?')">
+   <button class="btn danger sm" type="submit">Remover</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="7">Nenhuma peça cadastrada.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

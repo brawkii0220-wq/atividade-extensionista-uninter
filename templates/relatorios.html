@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Relatórios{% endblock %}
+{% block content %}
+{% include "_admin_nav.html" %}
+<h1>Relatórios</h1>
+<form method="get" class="card row noprint">
+ <div><label for="de">De</label><input id="de" type="date" name="de" value="{{ de }}"></div>
+ <div><label for="ate">Até</label><input id="ate" type="date" name="ate" value="{{ ate }}"></div>
+ <div><button class="btn" type="submit">Filtrar</button>
+  <a class="btn sec" href="{{ url_for('relatorio_csv', de=de, ate=ate) }}">Baixar CSV</a>
+  <button class="btn sec" type="button" onclick="window.print()">Imprimir</button></div>
+</form>
+<h2>Período {{ de[8:] }}/{{ de[5:7] }}/{{ de[:4] }} a {{ ate[8:] }}/{{ ate[5:7] }}/{{ ate[:4] }}</h2>
+<div class="grid">
+ <div class="card"><div class="muted">Vendas</div><div class="stat">{{ resumo.n }}</div></div>
+ <div class="card"><div class="muted">Faturamento</div><div class="stat">{{ resumo.t|brl }}</div></div>
+ <div class="card"><div class="muted">Ticket médio</div><div class="stat">{{ ((resumo.t / resumo.n) if resumo.n else 0)|brl }}</div></div>
+ <div class="card"><div class="muted">Valor do estoque (preço de venda)</div><div class="stat">{{ inventario|brl }}</div></div>
+</div>
+<h2>Por canal</h2>
+<div class="scroll"><table><thead><tr><th>Canal</th><th class="num">Vendas</th><th class="num">Total</th></tr></thead><tbody>
+{% for c in por_canal %}<tr><td>{{ 'Loja física' if c.canal=='loja' else 'Vitrine virtual' }}</td><td class="num">{{ c.n }}</td><td class="num">{{ c.t|brl }}</td></tr>{% else %}<tr><td colspan="3">Sem vendas no período.</td></tr>{% endfor %}
+</tbody></table></div>
+<h2>Peças mais vendidas</h2>
+<div class="scroll"><table><thead><tr><th>Código</th><th>Peça</th><th class="num">Qtd</th><th class="num">Total</th></tr></thead><tbody>
+{% for t in top %}<tr><td>{{ t.codigo }}</td><td>{{ t.nome }}</td><td class="num">{{ t.qtd }}</td><td class="num">{{ t.t|brl }}</td></tr>{% else %}<tr><td colspan="4">Sem vendas no período.</td></tr>{% endfor %}
+</tbody></table></div>
+<h2>Por vendedor</h2>
+<div class="scroll"><table><thead><tr><th>Vendedor</th><th class="num">Vendas</th><th class="num">Total</th></tr></thead><tbody>
+{% for v in por_vendedor %}<tr><td>{{ v.nome }}</td><td class="num">{{ v.n }}</td><td class="num">{{ v.t|brl }}</td></tr>{% else %}<tr><td colspan="3">Sem vendas no período.</td></tr>{% endfor %}
+</tbody></table></div>
+<h2>Reposição necessária</h2>
+<div class="scroll"><table><thead><tr><th>Código</th><th>Peça</th><th class="num">Estoque</th><th class="num">Mínimo</th></tr></thead><tbody>
+{% for p in baixo %}<tr><td>{{ p.codigo }}</td><td>{{ p.nome }}</td><td class="num">{{ p.estoque }}</td><td class="num">{{ p.estoque_min }}</td></tr>{% else %}<tr><td colspan="4">Nenhuma peça abaixo do mínimo.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

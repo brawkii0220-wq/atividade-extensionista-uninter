@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Sistema de Vendas{% endblock %} · Vendas Mariana</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="{{ url_for('vitrine') }}">Vendas Mariana</a>
+  <nav aria-label="Principal">
+   <ul>
+    {% set ep = request.endpoint %}
+    <li><a href="{{ url_for('vitrine') }}" {% if ep=='vitrine' %}aria-current="page"{% endif %}>Vitrine</a></li>
+    <li><a href="{{ url_for('carrinho') }}" {% if ep=='carrinho' %}aria-current="page"{% endif %}>Carrinho ({{ cart_count }})</a></li>
+    <li><a href="{{ url_for('acompanhar') }}" {% if ep=='acompanhar' %}aria-current="page"{% endif %}>Acompanhar pedido</a></li>
+    <li><a href="{{ url_for('feedback') }}" {% if ep=='feedback' %}aria-current="page"{% endif %}>Dar feedback</a></li>
+    {% if session.uid %}
+     <li><a href="{{ url_for('painel') }}">Painel da loja</a></li>
+     <li><a href="{{ url_for('sair') }}">Sair ({{ session.usuario }})</a></li>
+    {% else %}
+     <li><a href="{{ url_for('login') }}">Entrar (lojista)</a></li>
+    {% endif %}
+   </ul>
+  </nav>
+ </div>
+</header>
+<main id="conteudo" class="wrap">
+ {% with msgs = get_flashed_messages(with_categories=true) %}
+  {% for cat, m in msgs %}<p class="msg {{ cat }}" role="{{ 'alert' if cat=='erro' else 'status' }}">{{ m }}</p>{% endfor %}
+ {% endwith %}
+ {% block content %}{% endblock %}
+</main>
+<footer><div class="wrap">Atividade Extensionista · UNINTER · ODS 9 – Indústria, inovação e infraestrutura</div></footer>
+</body>
+</html>

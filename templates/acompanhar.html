@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Acompanhar pedido{% endblock %}
+{% block content %}
+<h1>Acompanhar pedido</h1>
+{% if venda and request.args.get('novo') %}
+<p class="msg ok" role="status">Pedido realizado! Guarde o código <strong>{{ venda.codigo_acompanhamento }}</strong> para acompanhá-lo.</p>
+{% endif %}
+<form method="post" class="card row">
+ <div><label for="codigo">Código do pedido</label><input id="codigo" name="codigo" value="{{ codigo or '' }}" required></div>
+ <div><button class="btn" type="submit">Consultar</button></div>
+</form>
+{% if venda %}
+<h2>Pedido {{ venda.codigo_acompanhamento }}</h2>
+<div class="card">
+ <p><strong>Situação:</strong> <span class="tag {{ 'err' if venda.status=='cancelado' else ('ok' if venda.status=='entregue' else 'warn') }}">{{ STATUS[venda.status] }}</span></p>
+ <p><strong>Recebimento:</strong> {{ 'Entrega em casa' if venda.entrega else 'Retirada na loja' }}{% if venda.entrega %} – {{ venda.endereco }}{% endif %}</p>
+ <p><strong>Data:</strong> {{ venda.data|dt }}</p>
+ <ul>{% for i in itens %}<li>{{ i.quantidade }} × {{ i.nome }} – {{ (i.preco_unit*i.quantidade)|brl }}</li>{% endfor %}</ul>
+ {% if venda.entrega %}<p>Taxa de entrega: {{ venda.taxa_entrega|brl }}</p>{% endif %}
+ <p class="price">Total: {{ venda.total|brl }}</p>
+</div>
+{% endif %}
+{% endblock %}

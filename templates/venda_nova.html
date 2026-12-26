@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Nova venda{% endblock %}
+{% block content %}
+{% include "_admin_nav.html" %}
+<h1>Nova venda</h1>
+<form method="post" class="card">
+ <h2 style="margin-top:0">Itens</h2>
+ <div id="itens">
+  <div class="row item">
+   <div><label>Peça</label>
+    <select name="peca_id" required><option value="">Selecione</option>
+    {% for p in pecas %}<option value="{{ p.id }}">{{ p.codigo }} – {{ p.nome }} ({{ p.preco|brl }} · {{ p.estoque }} un.)</option>{% endfor %}</select></div>
+   <div style="flex:0 1 120px"><label>Qtd</label><input name="quantidade" type="number" min="1" value="1"></div>
+  </div>
+ </div>
+ <p><button class="btn sec sm" type="button" id="add">+ Adicionar item</button></p>
+ <div class="row">
+  <div><label for="cliente_nome">Cliente (opcional)</label><input id="cliente_nome" name="cliente_nome"></div>
+  <div><label for="cliente_tel">Telefone</label><input id="cliente_tel" name="cliente_tel" inputmode="tel"></div>
+  <div><label for="forma_pgto">Pagamento</label><select id="forma_pgto" name="forma_pgto"><option>Dinheiro</option><option>Pix</option><option>Cartão de débito</option><option>Cartão de crédito</option></select></div>
+ </div>
+ <label class="check"><input type="checkbox" name="entrega" value="1" id="chk"> Entrega a domicílio</label>
+ <div id="ent" hidden class="row">
+  <div style="flex:2 1 300px"><label for="endereco">Endereço *</label><input id="endereco" name="endereco"></div>
+  <div><label for="taxa">Taxa de entrega (R$)</label><input id="taxa" name="taxa" inputmode="decimal" value="8,00"></div>
+ </div>
+ <p><button class="btn" type="submit">Registrar venda</button> <a class="btn sec" href="{{ url_for('vendas') }}">Cancelar</a></p>
+</form>
+<script>
+(function(){
+ var box=document.getElementById('itens');
+ document.getElementById('add').onclick=function(){var c=box.firstElementChild.cloneNode(true);
+  c.querySelector('select').value='';c.querySelector('input').value=1;box.appendChild(c);};
+ var chk=document.getElementById('chk'),ent=document.getElementById('ent');
+ chk.onchange=function(){ent.hidden=!chk.checked;document.getElementById('endereco').required=chk.checked;};
+})();
+</script>
+{% endblock %}
